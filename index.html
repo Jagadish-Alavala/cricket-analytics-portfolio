@@ -86,27 +86,68 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
 <body>
 <nav><div class="wrap">
 <span class="name">Jagadish <span>Alavala</span></span>
-<span class="links"><a href="#cricket">Cricket analytics</a><a href="#memos">Coach briefs</a><a href="#public">Public sector</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></span>
+<span class="links"><a href="#pillars">Franchise pillars</a><a href="#cricket">Live app</a><a href="#memos">Coach briefs</a><a href="#public">Public sector</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></span>
 </div></nav>
 
 <div class="hero"><div class="wrap">
 <h1>Ball-by-ball <em>decision intelligence</em><br>for T20 teams &amp; franchises.</h1>
 <div class="role">T20 Cricket Analytics &amp; Lead Data Scientist &middot; 7+ Years in ML, Forecasting &amp; Match Intelligence</div>
-<p class="lead">I build match-day scouting tools, auction valuation models, and causal studies over 1.17 million T20 deliveries (2008&ndash;2026, 11 leagues, updated daily). Lead Data Analyst for the Finance and Planning departments, Government of Andhra Pradesh (via APCFSS). Open to cricket analyst and cricket data scientist roles with franchises, boards, and cricket data companies (remote, hybrid, or relocation).</p>
+<p class="lead">I build match-day scouting tools, auction valuation models, and causal studies over 1.28 million T20 deliveries (2008&ndash;2026, 14 leagues, updated daily) backed by a 7.55M-ball Parquet cricket warehouse. Lead Data Analyst for the Finance and Planning departments, Government of Andhra Pradesh (via APCFSS). Open to cricket analyst and cricket data scientist roles with franchises, boards, and cricket data companies (remote, hybrid, or relocation).</p>
 <div class="cta">
-<a class="btn" href="https://t20-cricket-analytics.streamlit.app/" target="_blank">Launch live T20 app &rarr;</a>
-<a class="btn blue" href="https://jagadish-alavala.github.io/t20-cricket-analytics/stories/impact_player.html" target="_blank">Impact Player study</a>
+<a class="btn" href="https://t20-cricket-analytics.streamlit.app/" target="_blank">Launch live War Room &rarr;</a>
+<a class="btn blue" href="#pillars">4 Franchise Pillars</a>
+<a class="btn ghost" href="https://jagadish-alavala.github.io/t20-cricket-analytics/stories/impact_player.html" target="_blank">Impact Player study</a>
 <a class="btn ghost" href="https://github.com/Jagadish-Alavala/t20-cricket-analytics" target="_blank">GitHub repository</a>
 <a class="btn ghost" href="Jagadish_Alavala_Portfolio.pdf" download>Download resume (PDF)</a>
 </div>
 <div class="stats">
-<div class="stat"><b>1.17M+</b><span>deliveries analyzed (2008&ndash;26)</span></div>
-<div class="stat"><b>5,256</b><span>men's T20 matches &middot; 11 leagues</span></div>
-<div class="stat"><b>r = 0.997</b><span>WPA vs published reference</span></div>
-<div class="stat"><b>0.857</b><span>win-prob AUC (out of sample)</span></div>
+<div class="stat"><b>1.28M+</b><span>contextual T20 balls (7.55M lake)</span></div>
+<div class="stat"><b>5,565+</b><span>men's T20 matches &middot; 14 leagues</span></div>
+<div class="stat"><b>r = 0.640</b><span>walk-forward auction price corr</span></div>
+<div class="stat"><b>0.0034</b><span>win-prob ECE (0.811 AUC)</span></div>
 <div class="stat"><b>7+ yrs</b><span>production ML &amp; analytics</span></div>
 </div>
 </div></div>
+
+<section id="pillars"><div class="wrap">
+<div class="kicker">Franchise decision intelligence &middot; 4 end-to-end pillars</div>
+<h2>Four problems franchise cricket actually pays to solve.</h2>
+<p class="sub">Every pillar below ships with reproducible Python code, unit tests, strict out-of-sample / leave-match-out validation, explicit uncertainty bands, and a standalone interactive HTML brief for GMs, coaches, and scouts.</p>
+
+<div class="feat"><div class="txt">
+<h3>Pillar 1 &middot; IPL Auction Valuation, Scarcity &amp; &ldquo;Big Stack&rdquo; Strategy</h3>
+<p>Implements <b style="color:var(--ink)">Dan Weston&rsquo;s auction framework</b> over <b style="color:var(--ink)">802 historical IPL sales (2020&ndash;2027)</b> normalized to a &rupee;120 Cr purse. Combines Match Involvement &times; Archetype Replacement WAR (<code>P10/P50/P90</code> + risk-adjusted <code>war_ce</code>), walk-forward market pricing bands, cheap &ldquo;almost-as-good&rdquo; substitutes, walk-away ceilings, and a 300-run paired Monte Carlo auction simulator.</p>
+<div class="metric"><div><b>r = 0.640</b><span>walk-forward price corr (74.7% band cov)</span></div><div><b>2.39 vs 0.57</b><span>WAR/&rupee;10Cr: Big Stack vs Marquee</span></div></div>
+<div class="tech"><span>Ridge + Bootstrap</span><span>Monte Carlo</span><span>Stage 3 Ratings</span><span>Scarcity Curves</span></div>
+<div class="feat-cta"><a class="btn" href="briefs/pillar1_auction_brief.html" target="_blank">Open GM brief &rarr;</a><a class="btn ghost" href="https://t20-cricket-analytics.streamlit.app/auction_war_room" target="_blank">Live War Room</a></div>
+</div><div><img class="shot" src="assets/pillar1_auction.png" alt="IPL 2027 Fair Value vs Actual Paid"><div class="cap">Pillar 1: Fair auction value vs. actual hammer price across all 68 IPL 2027 buys</div></div></div>
+
+<div class="feat rev"><div><img class="shot" src="assets/pillar2_rotation.png" alt="Exact MILP 20-over bowling rotation"><div class="cap">Pillar 2: Globally optimal MILP 20-over bowling plan across 6 marquee IPL 2026 matchups</div></div>
+<div class="txt">
+<h3>Pillar 2 &middot; Exact MILP 20-Over Bowling Rotations &amp; Home-7 Fit</h3>
+<p>Pre-match resource optimization across <b style="color:var(--ink)">IPL 2022&ndash;2026 (367 matches, 87,673 balls)</b>. Solves the exact 20-over bowling assignment via <b style="color:var(--ink)">Mixed-Integer Linear Programming</b> (1 bowler/over, max 4 overs, no consecutive overs), evaluates 40 dynamic entry-point floating calls, and maps match-clustered dew shifts &amp; Home-7 squad fit for all 10 franchises.</p>
+<div class="metric"><div><b>+15.7&ndash;26.4 r</b><span>MILP gain vs naive bowling template</span></div><div><b>13 venues</b><span>95% bootstrap dew &amp; spin CIs</span></div></div>
+<div class="tech"><span>scipy.optimize.milp</span><span>EB Shrinkage</span><span>Match Bootstrap</span><span>Home-7 Fit</span></div>
+<div class="feat-cta"><a class="btn blue" href="briefs/pillar2_tactical_brief.html" target="_blank">Open coach brief &rarr;</a><a class="btn ghost" href="https://t20-cricket-analytics.streamlit.app/tactical_milp" target="_blank">Live MILP app</a></div>
+</div></div>
+
+<div class="feat"><div class="txt">
+<h3>Pillar 3 &middot; Post-Match Plan-vs-Execution Review Card</h3>
+<p>Closes the coaching loop after <b style="color:var(--ink)">3 IPL 2026 thrillers</b> (502r, 477r, 440r &mdash; 33 spells) using leave-match-out pre-match plans. Decomposes every spell exactly into <code>Execution Cost + Variance / Batting Skill</code> to answer <i>&ldquo;change the plan, fix execution, or accept variance?&rdquo;</i> Honestly flags 0.0% <code>ctrl</code> coverage in BCCI IPL 2026 feeds rather than fabricating values.</p>
+<div class="metric"><div><b>13 / 11 / 6</b><span>Exec Miss / Variance / Held Good</span></div><div><b>88&ndash;95%</b><span>length, line &amp; shot coverage</span></div></div>
+<div class="tech"><span>Leave-Match-Out</span><span>Pitch Maps</span><span>WPA Turning Points</span><span>Video Cues</span></div>
+<div class="feat-cta"><a class="btn" href="briefs/pillar3_post_match_brief.html" target="_blank">Open review card &rarr;</a><a class="btn ghost" href="https://t20-cricket-analytics.streamlit.app/post_match_review" target="_blank">Live Review app</a></div>
+</div><div><img class="shot" src="assets/pillar3_review.png" alt="Plan vs execution vs variance attribution"><div class="cap">Pillar 3: Three-way spell attribution separating process misses from variance</div></div></div>
+
+<div class="feat rev"><div><img class="shot" src="assets/pillar4_wpl.png" alt="WPL domestic scouting map"><div class="cap">Pillar 4: Middle-overs strike rotation vs. boundary power across 2026 Elite/Inter-Zonal</div></div>
+<div class="txt">
+<h3>Pillar 4 &middot; WPL Domestic Scouting Watchlist (Underserved Market)</h3>
+<p>Built over <b style="color:var(--ink)">54,976 verified Women&rsquo;s T20 deliveries</b> (WPL 2023&ndash;26: 88/88 matches; 2026 Senior Women&rsquo;s T20 Elite: 117/118, Inter-Zonal: 16/16, Plate: 16/16). Uses Women&rsquo;s-specific tier &times; phase baselines, deduplicated entity resolution against WPL-capped names, explicit 2024&ndash;25 missingness auditing, and exact video-review innings cues for every uncapped prospect.</p>
+<div class="metric"><div><b>54,976</b><span>Women&rsquo;s T20 deliveries analyzed</span></div><div><b>88 / 88</b><span>100% WPL coverage (2023&ndash;2026)</span></div></div>
+<div class="tech"><span>SQLite (RO)</span><span>Entity Resolution</span><span>Tier Separation</span><span>Video Cues</span></div>
+<div class="feat-cta"><a class="btn blue" href="briefs/pillar4_wpl_scouting_brief.html" target="_blank">Open WPL brief &rarr;</a><a class="btn ghost" href="https://t20-cricket-analytics.streamlit.app/wpl_scouting" target="_blank">Live WPL scout</a></div>
+</div></div>
+</div></section>
 
 <section id="cricket"><div class="wrap">
 <div class="kicker">Cricket &amp; sports analytics</div>
@@ -147,11 +188,11 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
 </div></div>
 
 <div class="feat"><div class="txt">
-<h3>Impact Metrics Validation &amp; Elite Batter / Bowler Index (EBI v2)</h3>
-<p>Tested <b style="color:var(--ink)">six impact metrics against winning and year-to-year repeatability</b>. The finding is contrarian and validated: RAA against a simple over-by-over baseline beat complex models; my expected-runs model sits within <b style="color:var(--ink)">3&ndash;4% MAE of a commercial vendor (18.81 vs 18.3)</b>; and a Duckworth-Lewis power-law win-probability model beat LightGBM out-of-sample (<b style="color:var(--ink)">0.857 vs 0.767 AUC</b>).</p>
-<div class="metric"><div><b>0.857</b><span>DL win-prob AUC (beat ML)</span></div><div><b>18.81</b><span>expected-runs MAE vs 28.22 naive</span></div></div>
-<div class="tech"><span>LightGBM</span><span>XGBoost</span><span>Walk-forward backtest</span><span>PCA / Logistic</span></div>
-</div><div><img class="shot" src="assets/movers.png" alt="EBI v1 vs v2 movers and validation"><div class="cap">EBI v2 movers &amp; validation: match-winners rise when strike-rate &amp; win impact count</div></div></div>
+<h3>Model Validation &amp; Statistical Evolution (Beyond Composite Indices)</h3>
+<p>Why I retired hand-weighted indices in favor of contextual models and opponent-adjusted ridge ratings. Tested <b style="color:var(--ink)">six impact metrics against winning and repeatability</b>: a Duckworth-Lewis power-law win-probability model beat LightGBM out-of-sample (<b style="color:var(--ink)">0.857 vs 0.767 AUC</b>), expected runs sits within 3&ndash;4% MAE of a commercial vendor (<b style="color:var(--ink)">18.81 vs 18.3</b>), and the Elite Batter/Bowler Index (EBI) uses ball-weighted ratios-of-totals, season &times; venue &times; phase EB baselines, match-grouped 5-fold CV (<b style="color:var(--ink)">OOF AUC 0.621/0.635</b>), and outlier-robust T-score scaling.</p>
+<div class="metric"><div><b>0.857</b><span>DL win-prob AUC (beat ML)</span></div><div><b>OOF 0.635</b><span>match-grouped 5-fold CV (EBI)</span></div></div>
+<div class="tech"><span>LightGBM</span><span>XGBoost</span><span>GroupKFold CV</span><span>EB Shrinkage</span><span>T-Score Scaling</span></div>
+</div><div><img class="shot" src="assets/ebi_components.png" alt="Elite Batter Index pillar breakdown"><div class="cap">Elite Batter Index (EBI): role-adjusted volume, ball-weighted SR vs par, and dismissal edge</div></div></div>
 
 <h3 style="margin-top:28px;font-size:18px">Live interactive demo &mdash; Bowler's-end field-setting tool (77 batters)</h3>
 <p class="cap" style="text-align:left;margin:4px 0 0">Pick a batter. The field redraws to their scoring arcs and weak zones from the <b style="color:var(--ink)">bowler's end</b> (WK at top, B at bottom, matching TV/analytics pitch maps). Toggle <b>show dismissals</b> for the catch map.</p>
